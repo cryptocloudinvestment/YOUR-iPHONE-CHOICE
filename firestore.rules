@@ -1,0 +1,231 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (
+          request.auth.token.email_verified == true &&
+          request.auth.token.email == 'youriphonechoice@gmail.com'
+        ) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidOrderSchema(data) {
+      return data.keys().hasAll([
+        'id',
+        'orderNumber',
+        'customerName',
+        'customerEmail',
+        'customerPhone',
+        'country',
+        'stateRegion',
+        'deliveryAddress',
+        'deliveryMethod',
+        'orderNotes',
+        'deviceType',
+        'devicePlatform',
+        'browserLanguage',
+        'baseCurrency',
+        'baseSubtotal',
+        'baseTotal',
+        'currency',
+        'exchangeRateUsed',
+        'totalDisplayAmount',
+        'totalUsd',
+        'itemsSummary',
+        'itemCount',
+        'status',
+        'paymentStatus',
+        'adminNote',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'orderNumber',
+        'customerName',
+        'customerEmail',
+        'customerPhone',
+        'country',
+        'stateRegion',
+        'deliveryAddress',
+        'deliveryMethod',
+        'orderNotes',
+        'deviceType',
+        'devicePlatform',
+        'browserLanguage',
+        'baseCurrency',
+        'baseSubtotal',
+        'baseTotal',
+        'currency',
+        'exchangeRateUsed',
+        'totalDisplayAmount',
+        'totalUsd',
+        'itemsSummary',
+        'itemCount',
+        'status',
+        'paymentStatus',
+        'adminNote',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      isValidId(data.orderNumber) &&
+      data.orderNumber.size() <= 40 &&
+      data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 120 &&
+      data.customerEmail is string && data.customerEmail.size() >= 5 && data.customerEmail.size() <= 160 &&
+      data.customerPhone is string && data.customerPhone.size() >= 6 && data.customerPhone.size() <= 40 &&
+      data.country is string && data.country.size() >= 2 && data.country.size() <= 80 &&
+      data.stateRegion is string && data.stateRegion.size() >= 2 && data.stateRegion.size() <= 100 &&
+      data.deliveryAddress is string && data.deliveryAddress.size() >= 5 && data.deliveryAddress.size() <= 300 &&
+      data.deliveryMethod is string && data.deliveryMethod.size() >= 2 && data.deliveryMethod.size() <= 120 &&
+      data.orderNotes is string && data.orderNotes.size() <= 500 &&
+      data.deviceType is string && data.deviceType.size() >= 2 && data.deviceType.size() <= 40 &&
+      data.devicePlatform is string && data.devicePlatform.size() >= 2 && data.devicePlatform.size() <= 120 &&
+      data.browserLanguage is string && data.browserLanguage.size() <= 30 &&
+      data.baseCurrency is string && data.baseCurrency.size() >= 3 && data.baseCurrency.size() <= 10 &&
+      data.baseSubtotal is number && data.baseSubtotal >= 0 &&
+      data.baseTotal is number && data.baseTotal >= 0 &&
+      data.currency is string && data.currency.size() >= 3 && data.currency.size() <= 10 &&
+      data.exchangeRateUsed is number && data.exchangeRateUsed > 0 &&
+      data.totalDisplayAmount is number && data.totalDisplayAmount >= 0 &&
+      data.totalUsd is number && data.totalUsd >= 0 &&
+      data.itemsSummary is string && data.itemsSummary.size() >= 2 && data.itemsSummary.size() <= 600 &&
+      data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 100 &&
+      data.status in ['pending', 'approved', 'rejected', 'processing', 'shipped', 'delivered'] &&
+      data.paymentStatus in ['awaiting_gateway', 'instructions_pending'] &&
+      data.adminNote is string && data.adminNote.size() <= 400 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidInquirySchema(data) {
+      return data.keys().hasAll([
+        'id',
+        'name',
+        'email',
+        'phone',
+        'subject',
+        'orderNumber',
+        'message',
+        'devicePlatform',
+        'country',
+        'status',
+        'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'name',
+        'email',
+        'phone',
+        'subject',
+        'orderNumber',
+        'message',
+        'devicePlatform',
+        'country',
+        'status',
+        'createdAt'
+      ]) &&
+      isValidId(data.id) &&
+      data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
+      data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+      data.phone is string && data.phone.size() <= 40 &&
+      data.subject is string && data.subject.size() >= 3 && data.subject.size() <= 140 &&
+      data.orderNumber is string && data.orderNumber.size() <= 40 &&
+      data.message is string && data.message.size() >= 8 && data.message.size() <= 1500 &&
+      data.devicePlatform is string && data.devicePlatform.size() <= 120 &&
+      data.country is string && data.country.size() <= 80 &&
+      data.status in ['new', 'reviewed'] &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidAdminSchema(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'role', 'createdAt']) &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp;
+    }
+
+    match /orders/{orderId} {
+      // Strict PII protection: only verified store admin can read or list orders
+      allow get: if isValidId(orderId) && isAdmin();
+      allow list: if isAdmin();
+
+      // Guest checkout order creation from any country/device (strict schema & pending status enforced)
+      allow create: if isValidId(orderId) &&
+        isValidOrderSchema(incoming()) &&
+        incoming().id == orderId &&
+        incoming().status == 'pending' &&
+        incoming().paymentStatus == 'awaiting_gateway' &&
+        incoming().adminNote == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      // Only verified store admin can update order status / notes; immutable fields protected
+      allow update: if isValidId(orderId) &&
+        isAdmin() &&
+        isValidOrderSchema(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().orderNumber == existing().orderNumber &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'paymentStatus', 'adminNote', 'updatedAt']);
+
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(inquiryId) &&
+        isValidInquirySchema(incoming()) &&
+        incoming().id == inquiryId &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time;
+
+      allow update: if isValidId(inquiryId) &&
+        isAdmin() &&
+        isValidInquirySchema(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(uid) &&
+        isAdmin() &&
+        isValidAdminSchema(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+  }
+}

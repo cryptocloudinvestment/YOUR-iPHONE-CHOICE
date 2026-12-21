@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="YOUR iPHONE CHOICE icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09090b" />
+      <stop offset="100%" stop-color="#050507" />
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f4f5" />
+      <stop offset="28%" stop-color="#a1a1aa" />
+      <stop offset="55%" stop-color="#e4e4e7" />
+      <stop offset="82%" stop-color="#71717a" />
+      <stop offset="100%" stop-color="#d4d4d8" />
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#2c2d31" />
+      <stop offset="45%" stop-color="#1b1c20" />
+      <stop offset="100%" stop-color="#111114" />
+    </linearGradient>
+    <linearGradient id="bump" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3f3f46" />
+      <stop offset="100%" stop-color="#18181b" />
+    </linearGradient>
+    <radialGradient id="lens" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#1e3a5f" />
+      <stop offset="45%" stop-color="#090c14" />
+      <stop offset="100%" stop-color="#020305" />
+    </radialGradient>
+    <radialGradient id="flash" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef9ec" />
+      <stop offset="65%" stop-color="#e4d9c0" />
+      <stop offset="100%" stop-color="#a89f8d" />
+    </radialGradient>
+  </defs>
+
+  <!-- Solid matte black rounded-square canvas -->
+  <rect width="512" height="512" rx="96" fill="url(#bg)" />
+
+  <!-- Subtle titanium side buttons -->
+  <rect x="148" y="138" width="5" height="36" rx="2.5" fill="#a1a1aa" />
+  <rect x="148" y="186" width="5" height="36" rx="2.5" fill="#a1a1aa" />
+  <rect x="359" y="162" width="5" height="52" rx="2.5" fill="#a1a1aa" />
+
+  <!-- Brushed silver titanium outer phone frame -->
+  <rect x="152" y="52" width="208" height="408" rx="44" fill="url(#frame)" />
+
+  <!-- Matte obsidian rear glass -->
+  <rect x="160" y="60" width="192" height="392" rx="38" fill="url(#glass)" />
+
+  <!-- Raised triple-camera plateau -->
+  <rect x="176" y="76" width="112" height="112" rx="26" fill="url(#bump)" stroke="#52525b" stroke-width="2" />
+
+  <!-- Top-left camera lens -->
+  <circle cx="206" cy="106" r="22" fill="#0c0d10" stroke="#d4d4d8" stroke-width="3.5" />
+  <circle cx="206" cy="106" r="14" fill="url(#lens)" />
+  <circle cx="201" cy="101" r="3.2" fill="#93c5fd" opacity="0.65" />
+
+  <!-- Bottom-left camera lens -->
+  <circle cx="206" cy="158" r="22" fill="#0c0d10" stroke="#d4d4d8" stroke-width="3.5" />
+  <circle cx="206" cy="158" r="14" fill="url(#lens)" />
+  <circle cx="201" cy="153" r="3.2" fill="#93c5fd" opacity="0.65" />
+
+  <!-- Right-center camera lens -->
+  <circle cx="258" cy="132" r="22" fill="#0c0d10" stroke="#d4d4d8" stroke-width="3.5" />
+  <circle cx="258" cy="132" r="14" fill="url(#lens)" />
+  <circle cx="253" cy="127" r="3.2" fill="#93c5fd" opacity="0.65" />
+
+  <!-- True Tone flash ring & LiDAR sensor -->
+  <circle cx="258" cy="96" r="8.5" fill="url(#flash)" />
+  <circle cx="258" cy="168" r="8" fill="#050507" stroke="#3f3f46" stroke-width="1.5" />
+
+  <!-- Brand Wordmark (No Apple logo) -->
+  <g fill="#f4f4f5" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif">
+    <text x="256" y="346" font-size="30" font-weight="600" letter-spacing="1.5">YOUR</text>
+    <text x="256" y="382" font-size="32" font-weight="700" letter-spacing="0.8">iPHONE</text>
+    <text x="256" y="416" font-size="27" font-weight="400" fill="#a1a1aa" letter-spacing="1.6">CHOICE</text>
+  </g>
+</svg>

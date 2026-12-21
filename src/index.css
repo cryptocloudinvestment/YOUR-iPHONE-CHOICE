@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #09090b;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    overflow-y: auto;
+    height: auto;
+  }
+
+  html.dark {
+    background-color: #09090b;
+    color: #f4f4f5;
+  }
+
+  body {
+    overflow-x: clip;
+    overflow-y: auto;
+    min-height: 100%;
+    height: auto;
+    background-color: #ffffff;
+    color: #09090b;
+  }
+
+  .dark body {
+    background-color: #09090b;
+    color: #f4f4f5;
+  }
+
+  /* Ensure native dropdown option menus match the active theme */
+  .dark select option {
+    background-color: #18181b;
+    color: #f4f4f5;
+  }
+
+  /* Subtle smooth cross-fade applied briefly only when user toggles theme */
+  html.yic-theme-switching *,
+  html.yic-theme-switching *::before,
+  html.yic-theme-switching *::after {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+    transition-duration: 240ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes yic-iphone-emerge {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) translate3d(0, 56px, -140px) rotateY(-24deg) rotateX(10deg) scale(0.84);
+    filter: blur(6px);
+  }
+  60% {
+    opacity: 1;
+    transform: perspective(1400px) translate3d(0, -6px, 0) rotateY(7deg) rotateX(-2deg) scale(1.015);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateY(-5deg) rotateX(2deg) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes yic-iphone-float {
+  0%, 100% {
+    transform: perspective(1400px) rotateY(-5deg) rotateX(2deg) translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: perspective(1400px) rotateY(6deg) rotateX(-2deg) translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes yic-shadow-breathe {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translateX(-50%) scale(0.88);
+    opacity: 0.14;
+  }
+}
+
+@keyframes yic-orbit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes yic-halo-breathe {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.95;
+  }
+}
+
+@keyframes yic-sheen-sweep {
+  0% {
+    transform: translate3d(-160%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes yic-text-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes yic-stage-exit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+}
+
+.yic-iphone-emerge {
+  animation:
+    yic-iphone-emerge 1.15s cubic-bezier(0.16, 1, 0.3, 1) both,
+    yic-iphone-float 7s ease-in-out 1.2s infinite;
+  will-change: transform, opacity, filter;
+}
+
+.yic-shadow-breathe {
+  animation: yic-shadow-breathe 7s ease-in-out 1.2s infinite;
+}
+
+.yic-orbit-spin {
+  animation: yic-orbit-spin 26s linear infinite;
+}
+
+.yic-halo-breathe {
+  animation: yic-halo-breathe 6s ease-in-out infinite;
+}
+
+.yic-sheen-sweep {
+  animation: yic-sheen-sweep 3.8s cubic-bezier(0.16, 1, 0.3, 1) 0.55s infinite;
+}
+
+.yic-text-rise {
+  opacity: 0;
+  animation: yic-text-rise 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.yic-stage-exit {
+  animation: yic-stage-exit 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .yic-text-rise {
+    opacity: 1 !important;
+  }
+}
